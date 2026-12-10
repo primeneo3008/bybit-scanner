@@ -67,3 +67,6 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.da
 $('refresh').onclick=scan;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='Звук: '+(sound?'увімкнено':'вимкнено');if(sound)beep()};
 $('interval').onchange=()=>{clearInterval(timer);timer=setInterval(scan,+$('interval').value)};
 $('minVol').onchange=scan;$('limit').onchange=scan;scan();timer=setInterval(scan,+$('interval').value);
+</script>
+</body>
+</html>
