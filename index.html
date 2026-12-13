@@ -1,72 +1,556 @@
+
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SCALPING SCANNER BYBIT</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#edf3ff;font:14px system-ui,Arial}
-header{padding:18px;background:#111a2c;border-bottom:1px solid #293650}h1{font-size:20px;margin:0}p{color:#9aabc4}
-main{max-width:1200px;margin:auto;padding:14px}.controls,.tabs,.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#edf3ff;font:14px system-ui,Arial}
+header{padding:18px;background:#111a2c;border-bottom:1px solid #293650}
+h1{font-size:20px;margin:0}
+p{color:#9aabc4}
+main{max-width:1200px;margin:auto;padding:14px}
+.controls,.tabs,.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 button,select{background:#17243a;color:#edf3ff;border:1px solid #344663;border-radius:8px;padding:10px}
+button{cursor:pointer}
 .card{background:#121d30;border:1px solid #293650;border-radius:9px;padding:12px;flex:1;min-width:120px}
-.card small{display:block;color:#9aabc4}.card b{font-size:19px}
-.status{color:#9aabc4;margin:10px 0}.tablebox{overflow:auto;border:1px solid #293650;border-radius:9px}
-table{width:100%;min-width:850px;border-collapse:collapse;background:#121d30}th,td{padding:10px;border-bottom:1px solid #293650;text-align:right;white-space:nowrap}th{color:#9aabc4;font-size:11px}th:first-child,td:first-child{text-align:left}
-.pos{color:#25d695}.neg{color:#ff647c}.badge{padding:4px 7px;border-radius:5px;background:#293650}.long{color:#25d695}.short{color:#ff647c}.early{color:#ffd166}
+.card small{display:block;color:#9aabc4}
+.card b{font-size:19px}
+.status{color:#9aabc4;margin:10px 0}
+.tablebox{overflow:auto;border:1px solid #293650;border-radius:9px}
+table{width:100%;min-width:850px;border-collapse:collapse;background:#121d30}
+th,td{padding:10px;border-bottom:1px solid #293650;text-align:right;white-space:nowrap}
+th{color:#9aabc4;font-size:11px}
+th:first-child,td:first-child{text-align:left}
+.pos{color:#25d695}
+.neg{color:#ff647c}
+.badge{padding:4px 7px;border-radius:5px;background:#293650}
+.long{color:#25d695}
+.short{color:#ff647c}
+.early{color:#ffd166}
 .note{font-size:12px;color:#9aabc4;line-height:1.5}
-</style></head><body>
-<header><h1>SCALPING SCANNER <span style="color:#78a9ff">BYBIT</span></h1><p>USDT Perpetual · таймфрейми 1–5 хвилин · EARLY та MOMENTUM</p></header>
+</style>
+</head>
+
+<body>
+<header>
+<h1>SCALPING SCANNER <span style="color:#78a9ff">BYBIT</span></h1>
+<p>USDT Perpetual · таймфрейми 1–5 хвилин · EARLY та MOMENTUM</p>
+</header>
+
 <main>
 <div class="status" id="status">Підключення до публічного API Bybit…</div>
+
 <div class="controls">
-<label>Мінімальний оборот 24h <select id="minVol"><option value="50000000">$50 млн</option><option value="100000000" selected>$100 млн</option><option value="300000000">$300 млн</option><option value="500000000">$500 млн</option></select></label>
-<label>Кількість монет <select id="limit"><option>20</option><option selected>30</option><option>50</option></select></label>
-<label>Оновлення <select id="interval"><option value="10000">10 сек</option><option value="15000" selected>15 сек</option><option value="30000">30 сек</option></select></label>
-<button id="refresh">Оновити зараз</button><button id="sound">Звук: вимкнено</button>
+<label>Мінімальний оборот 24h
+<select id="minVol">
+<option value="50000000">$50 млн</option>
+<option value="100000000" selected>$100 млн</option>
+<option value="300000000">$300 млн</option>
+<option value="500000000">$500 млн</option>
+</select>
+</label>
+
+<label>Кількість монет
+<select id="limit">
+<option>20</option>
+<option selected>30</option>
+<option>50</option>
+</select>
+</label>
+
+<label>Оновлення
+<select id="interval">
+<option value="10000">10 сек</option>
+<option value="15000" selected>15 сек</option>
+<option value="30000">30 сек</option>
+</select>
+</label>
+
+<button id="refresh">Оновити зараз</button>
+<button id="sound">Звук: вимкнено</button>
 </div>
+
 <div class="stats">
 <div class="card"><small>Монет у вибірці</small><b id="count">—</b></div>
 <div class="card"><small>EARLY</small><b id="early">—</b></div>
 <div class="card"><small>MOMENTUM</small><b id="momentum">—</b></div>
 <div class="card"><small>Оновлено</small><b id="updated">—</b></div>
 </div>
+
 <div class="tabs">
-<button data-filter="all">Усі</button><button data-filter="early">EARLY</button><button data-filter="momentum">MOMENTUM</button><button data-filter="long">LONG</button><button data-filter="short">SHORT</button>
+<button data-filter="all">Усі</button>
+<button data-filter="early">EARLY</button>
+<button data-filter="momentum">MOMENTUM</button>
+<button data-filter="long">LONG</button>
+<button data-filter="short">SHORT</button>
 </div>
-<p class="note">EARLY: аномальний обсяг, позитивна зміна OI та невеликий рух ціни. MOMENTUM: виразний рух ціни, збільшений обсяг і OI. Оцінки є орієнтиром для подальшого аналізу, а не торговою рекомендацією.</p>
-<div class="tablebox"><table><thead><tr><th>Монета</th><th>Ціна</th><th>Оборот 24h</th><th>Зміна 5m</th><th>Обсяг 5m</th><th>Обсяг / середній</th><th>OI Δ*</th><th>Сигнал</th><th>Оцінка</th></tr></thead><tbody id="rows"><tr><td colspan="9">Очікування даних…</td></tr></tbody></table></div>
-<p class="note">* OI Δ порівнює останній доступний знімок Open Interest із попереднім опитуванням скринера; це не гарантовано точна зміна за 5 хвилин. Дані надходять із публічного API Bybit. API-ключі та доступ до акаунта не потрібні. Якщо API недоступний через мережеві/CORS-обмеження браузера, відкрий файл у Chrome або Safari та спробуй ще раз.</p>
+
+<p class="note">
+EARLY: аномальний обсяг, зростання OI та відносно невеликий рух ціни.
+MOMENTUM: сильніший рух ціни, підвищений обсяг та зростання OI.
+Оцінка 0–100 розраховується для кожної монети, навіть якщо торгового сигналу немає.
+Це інструмент аналізу, а не торгова рекомендація.
+</p>
+
+<div class="tablebox">
+<table>
+<thead>
+<tr>
+<th>Монета</th>
+<th>Ціна</th>
+<th>Оборот 24h</th>
+<th>Зміна 5m</th>
+<th>Обсяг 5m</th>
+<th>Обсяг / середній</th>
+<th>OI Δ</th>
+<th>Сигнал</th>
+<th>Оцінка</th>
+</tr>
+</thead>
+<tbody id="rows">
+<tr><td colspan="9">Очікування даних…</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="note">
+OI Δ — зміна між двома останніми різними п'ятихвилинними знімками відкритого інтересу.
+Обсяг 5m — оборот останніх п'яти хвилин за хвилинними свічками.
+Якщо API тимчасово не відповідає, попередні коректні дані зберігаються.
+Дані надходять із публічного API Bybit.
+</p>
 </main>
+
 <script>
-const $=id=>document.getElementById(id);let rows=[],oldOI={},filter='all',sound=false,busy=false,timer;
-async function get(path){let r=await fetch('https://api.bybit.com'+path);if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json();if(j.retCode!==0)throw Error(j.retMsg);return j.result}
-function money(n){n=+n;if(n>=1e9)return '$'+(n/1e9).toFixed(2)+'B';if(n>=1e6)return '$'+(n/1e6).toFixed(1)+'M';return '$'+n.toFixed(0)}
-function percent(n){return (n>=0?'+':'')+n.toFixed(2)+'%'}
-function beep(){try{let c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.05;o.start();o.stop(c.currentTime+.15)}catch(e){}}
-async function scan(){if(busy)return;busy=true;$('status').textContent='Завантаження ринкових даних…';
-try{
- let ticker=await get('/v5/market/tickers?category=linear');
- let universe=ticker.list.filter(x=>x.symbol.endsWith('USDT')&&+x.turnover24h>=+$('minVol').value).sort((a,b)=>+b.turnover24h-+a.turnover24h).slice(0,+$('limit').value);
- let data=await Promise.all(universe.map(async x=>{try{
-  let [k,o]=await Promise.all([get('/v5/market/kline?category=linear&symbol='+x.symbol+'&interval=1&limit=17'),get('/v5/market/open-interest?category=linear&symbol='+x.symbol+'&intervalTime=5min&limit=2')]);
-  let b=k.list.slice().sort((a,b)=>+a[0]-+b[0]).map(v=>({open:+v[1],close:+v[4],turn:+v[6]}));if(b.length<7)return null;
-  let recent=b.slice(-5),prior=b.slice(-17,-5),v5=recent.reduce((s,v)=>s+v.turn,0),avg=prior.length?prior.reduce((s,v)=>s+v.turn,0)/(prior.length/5):0;
-  let ch=(b.at(-1).close/b.at(-6).open-1)*100,ratio=avg?v5/avg:0;
-  let oi=o.list.slice().sort((a,b)=>+a.timestamp-+b.timestamp),oiNow=oi.length?+oi.at(-1).openInterest:NaN,oiPrev=oldOI[x.symbol],oiCh=oiPrev&&oiNow?(oiNow/oiPrev-1)*100:NaN;if(oiNow)oldOI[x.symbol]=oiNow;
-  let kind='none',signal='—',score=0,dir=ch>=0?'LONG':'SHORT';
-  if(ratio>=1.5&&Number.isFinite(oiCh)&&oiCh>.15&&Math.abs(ch)<.6){kind='early';signal='EARLY '+dir;score=Math.min(99,Math.round(30+ratio*12+oiCh*8))}
-  else if(ratio>=1.7&&Number.isFinite(oiCh)&&oiCh>.1&&Math.abs(ch)>=.6){kind='momentum';signal='MOMENTUM '+dir;score=Math.min(99,Math.round(35+ratio*10+Math.abs(ch)*8+oiCh*5))}
-  return {symbol:x.symbol,price:+x.lastPrice,turn:+x.turnover24h,ch,v5,ratio,oiCh,kind,signal,score};
- }catch(e){return null}}));
- rows=data.filter(Boolean).sort((a,b)=>b.score-a.score||b.turn-a.turn);
- $('count').textContent=rows.length;$('early').textContent=rows.filter(x=>x.kind==='early').length;$('momentum').textContent=rows.filter(x=>x.kind==='momentum').length;$('updated').textContent=new Date().toLocaleTimeString('uk-UA');
- $('status').textContent='Підключено · публічні дані Bybit';render();
-}catch(e){$('status').textContent='Не вдалося отримати дані: '+e.message+'. Перевір інтернет або спробуй інший браузер.'}
-finally{busy=false}}
-function render(){let a=rows.filter(x=>filter==='all'||x.kind===filter||(filter==='long'&&x.signal.endsWith('LONG'))||(filter==='short'&&x.signal.endsWith('SHORT')));
- $('rows').innerHTML=a.length?a.map(x=>`<tr><td><b>${x.symbol.replace('USDT','')}</b></td><td>${x.price}</td><td>${money(x.turn)}</td><td class="${x.ch>=0?'pos':'neg'}">${percent(x.ch)}</td><td>${money(x.v5)}</td><td>${x.ratio.toFixed(2)}x</td><td>${Number.isFinite(x.oiCh)?percent(x.oiCh):'—'}</td><td><span class="badge ${x.kind==='early'?'early':x.signal.endsWith('LONG')?'long':x.signal.endsWith('SHORT')?'short':''}">${x.signal}</span></td><td>${x.score||'—'}</td></tr>`).join(''):'<tr><td colspan="9">Немає монет із вибраними умовами.</td></tr>'}
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
-$('refresh').onclick=scan;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='Звук: '+(sound?'увімкнено':'вимкнено');if(sound)beep()};
-$('interval').onchange=()=>{clearInterval(timer);timer=setInterval(scan,+$('interval').value)};
-$('minVol').onchange=scan;$('limit').onchange=scan;scan();timer=setInterval(scan,+$('interval').value);
+const $ = id => document.getElementById(id);
+
+let rows = [];
+let oiHistory = {};
+let filter = 'all';
+let sound = false;
+let busy = false;
+let timer = null;
+let firstScan = true;
+let previousSignals = new Set();
+
+const API = 'https://api.bybit.com';
+
+async function get(path) {
+    const response = await fetch(API + path);
+
+    if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+    }
+
+    const json = await response.json();
+
+    if (json.retCode !== 0) {
+        throw new Error(json.retMsg || 'Помилка Bybit API');
+    }
+
+    return json.result;
+}
+
+function money(n) {
+    n = Number(n) || 0;
+
+    if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+
+    return '$' + n.toFixed(0);
+}
+
+function percent(n) {
+    if (!Number.isFinite(n)) return '—';
+    return (n >= 0 ? '+' : '') + n.toFixed(2) + '%';
+}
+
+function beep() {
+    try {
+        const audio = new AudioContext();
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+
+        gain.gain.value = 0.05;
+        oscillator.frequency.value = 850;
+
+        oscillator.start();
+        oscillator.stop(audio.currentTime + 0.18);
+
+        oscillator.onended = () => audio.close();
+    } catch (e) {}
+}
+
+// Зберігаємо тільки різні знімки OI.
+// Повторне опитування того самого знімка
+// не повинно створювати фальшиву зміну 0%.
+function updateOI(symbol, list) {
+    if (!oiHistory[symbol]) {
+        oiHistory[symbol] = [];
+    }
+
+    const history = oiHistory[symbol];
+
+    for (const item of list) {
+        const timestamp = Number(item.timestamp);
+        const value = Number(item.openInterest);
+
+        if (!timestamp || !Number.isFinite(value) || value <= 0) {
+            continue;
+        }
+
+        const exists = history.some(x => x.timestamp === timestamp);
+
+        if (!exists) {
+            history.push({ timestamp, value });
+        }
+    }
+
+    history.sort((a, b) => a.timestamp - b.timestamp);
+
+    // Залишаємо останні знімки.
+    oiHistory[symbol] = history.slice(-5);
+
+    const h = oiHistory[symbol];
+
+    if (h.length < 2) {
+        return NaN;
+    }
+
+    const previous = h[h.length - 2];
+    const latest = h[h.length - 1];
+
+    if (latest.timestamp === previous.timestamp || previous.value <= 0) {
+        return NaN;
+    }
+
+    return (latest.value / previous.value - 1) * 100;
+}
+
+// Обробка однієї монети.
+async function scanCoin(ticker) {
+    const symbol = ticker.symbol;
+
+    try {
+        const [kline, oi] = await Promise.all([
+            get(
+                '/v5/market/kline?category=linear&symbol=' +
+                symbol + '&interval=1&limit=17'
+            ),
+            get(
+                '/v5/market/open-interest?category=linear&symbol=' +
+                symbol + '&intervalTime=5min&limit=5'
+            )
+        ]);
+
+        const candles = kline.list
+            .slice()
+            .sort((a, b) => Number(a[0]) - Number(b[0]))
+            .map(v => ({
+                time: Number(v[0]),
+                open: Number(v[1]),
+                close: Number(v[4]),
+                turnover: Number(v[6])
+            }));
+
+        if (candles.length < 17) {
+            throw new Error('Недостатньо свічок');
+        }
+
+        // Останні 5 хвилин.
+        const recent = candles.slice(-5);
+
+        // Попередні 12 хвилин.
+        const previous = candles.slice(-17, -5);
+
+        const volume5m = recent.reduce(
+            (sum, candle) => sum + candle.turnover, 0
+        );
+
+        // Середній оборот за 5 хвилин.
+        const previousSum = previous.reduce(
+            (sum, candle) => sum + candle.turnover, 0
+        );
+
+        const average5m = previous.length
+            ? previousSum / previous.length * 5
+            : 0;
+
+        const volumeRatio = average5m > 0
+            ? volume5m / average5m
+            : 0;
+
+        // Зміна ціни саме за останні 5 хвилин.
+        const firstCandle = candles[candles.length - 5];
+        const lastCandle = candles[candles.length - 1];
+
+        const change5m = firstCandle.open > 0
+            ? (lastCandle.close / firstCandle.open - 1) * 100
+            : 0;
+
+        // Зміна OI за двома останніми різними знімками.
+        const oiChange = updateOI(symbol, oi.list);
+
+        const direction = change5m >= 0 ? 'LONG' : 'SHORT';
+
+        let kind = 'none';
+        let signal = '—';
+
+        // Загальна оцінка для кожної монети.
+        const volumeScore = Math.min(40, volumeRatio * 10);
+
+        const oiScore = Number.isFinite(oiChange)
+            ? Math.min(30, Math.max(0, oiChange) * 20)
+            : 0;
+
+        const movementScore = Math.min(
+            30, Math.abs(change5m) * 10
+        );
+
+        const score = Math.min(
+            99,
+            Math.round(volumeScore + oiScore + movementScore)
+        );
+
+        // EARLY.
+        if (
+            volumeRatio >= 1.5 &&
+            Number.isFinite(oiChange) &&
+            oiChange > 0.15 &&
+            Math.abs(change5m) < 0.6
+        ) {
+            kind = 'early';
+            signal = 'EARLY ' + direction;
+        }
+
+        // MOMENTUM.
+        else if (
+            volumeRatio >= 1.7 &&
+            Number.isFinite(oiChange) &&
+            oiChange > 0.1 &&
+            Math.abs(change5m) >= 0.6
+        ) {
+            kind = 'momentum';
+            signal = 'MOMENTUM ' + direction;
+        }
+
+        return {
+            symbol,
+            price: Number(ticker.lastPrice),
+            turn: Number(ticker.turnover24h),
+            change5m,
+            volume5m,
+            volumeRatio,
+            oiChange,
+            kind,
+            signal,
+            score
+        };
+
+    } catch (error) {
+        // Не видаляємо попередні дані монети,
+        // якщо один із запитів тимчасово не вдався.
+        const old = rows.find(x => x.symbol === symbol);
+
+        if (old) {
+            return {
+                ...old,
+                price: Number(ticker.lastPrice),
+                turn: Number(ticker.turnover24h)
+            };
+        }
+
+        return null;
+    }
+}
+
+// Обмежуємо одночасні запити, щоб не перевантажувати API.
+async function processInBatches(items, size) {
+    const result = [];
+
+    for (let i = 0; i < items.length; i += size) {
+        const batch = items.slice(i, i + size);
+
+        const part = await Promise.all(
+            batch.map(item => scanCoin(item))
+        );
+
+        result.push(...part);
+    }
+
+    return result;
+}
+
+async function scan() {
+    if (busy) return;
+
+    busy = true;
+    $('status').textContent = 'Завантаження ринкових даних Bybit…';
+
+    try {
+        const ticker = await get('/v5/market/tickers?category=linear');
+
+        const universe = ticker.list
+            .filter(x =>
+                x.symbol.endsWith('USDT') &&
+                Number(x.turnover24h) >= Number($('minVol').value)
+            )
+            .sort((a, b) =>
+                Number(b.turnover24h) - Number(a.turnover24h)
+            )
+            .slice(0, Number($('limit').value));
+
+        const data = await processInBatches(universe, 6);
+
+        const valid = data.filter(Boolean);
+
+        if (!valid.length) {
+            throw new Error('Не отримано даних по монетах');
+        }
+
+        rows = valid.sort((a, b) =>
+            b.score - a.score || b.turn - a.turn
+        );
+
+        $('count').textContent = rows.length;
+
+        $('early').textContent = rows.filter(
+            x => x.kind === 'early'
+        ).length;
+
+        $('momentum').textContent = rows.filter(
+            x => x.kind === 'momentum'
+        ).length;
+
+        $('updated').textContent =
+            new Date().toLocaleTimeString('uk-UA');
+
+        $('status').textContent =
+            'Підключено · Bybit · отримано ' +
+            rows.length + ' із ' + universe.length + ' монет';
+
+        // Звукове сповіщення про новий сигнал.
+        const currentSignals = new Set(
+            rows
+                .filter(x => x.kind !== 'none')
+                .map(x => x.symbol + ':' + x.signal)
+        );
+
+        if (!firstScan && sound) {
+            for (const signal of currentSignals) {
+                if (!previousSignals.has(signal)) {
+                    beep();
+                    break;
+                }
+            }
+        }
+
+        previousSignals = currentSignals;
+        firstScan = false;
+
+        render();
+
+    } catch (error) {
+        $('status').textContent =
+            'Помилка: ' + error.message +
+            '. Перевір інтернет або доступ до API Bybit.';
+    } finally {
+        busy = false;
+    }
+}
+
+function render() {
+    const filtered = rows.filter(x =>
+        filter === 'all' ||
+        x.kind === filter ||
+        (filter === 'long' && x.signal.endsWith('LONG')) ||
+        (filter === 'short' && x.signal.endsWith('SHORT'))
+    );
+
+    $('rows').innerHTML = filtered.length
+        ? filtered.map(x => {
+            const signalClass =
+                x.kind === 'early'
+                    ? 'early'
+                    : x.signal.endsWith('LONG')
+                        ? 'long'
+                        : x.signal.endsWith('SHORT')
+                            ? 'short'
+                            : '';
+
+            return `
+            <tr>
+                <td><b>${x.symbol.replace('USDT', '')}</b></td>
+                <td>${x.price}</td>
+                <td>${money(x.turn)}</td>
+                <td class="${x.change5m >= 0 ? 'pos' : 'neg'}">
+                    ${percent(x.change5m)}
+                </td>
+                <td>${money(x.volume5m)}</td>
+                <td>${x.volumeRatio.toFixed(2)}x</td>
+                <td class="${
+                    Number.isFinite(x.oiChange)
+                        ? x.oiChange >= 0 ? 'pos' : 'neg'
+                        : ''
+                }">
+                    ${percent(x.oiChange)}
+                </td>
+                <td>
+                    <span class="badge ${signalClass}">
+                        ${x.signal}
+                    </span>
+                </td>
+                <td><b>${x.score}</b></td>
+            </tr>`;
+        }).join('')
+        : '<tr><td colspan="9">Немає монет із вибраними умовами.</td></tr>';
+}
+
+// Фільтри.
+document.querySelectorAll('[data-filter]').forEach(button => {
+    button.onclick = () => {
+        filter = button.dataset.filter;
+        render();
+    };
+});
+
+// Кнопки.
+$('refresh').onclick = scan;
+
+$('sound').onclick = () => {
+    sound = !sound;
+
+    $('sound').textContent =
+        'Звук: ' + (sound ? 'увімкнено' : 'вимкнено');
+
+    if (sound) beep();
+};
+
+// Налаштування оновлення.
+function restartTimer() {
+    clearInterval(timer);
+
+    timer = setInterval(
+        scan,
+        Number($('interval').value)
+    );
+}
+
+$('interval').onchange = restartTimer;
+$('minVol').onchange = scan;
+$('limit').onchange = scan;
+
+// Запуск.
+scan();
+restartTimer();
 </script>
 </body>
 </html>
